@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quantum Capital | IA Analyst Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #0B0F19; }
+        .mono-font { font-family: 'JetBrains Mono', monospace; }
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #111827; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #374151; border-radius: 4px; }
+    </style>
+</head>
+<body class="text-slate-100 min-h-screen flex flex-col antialiased">
+
+    <!-- Top Premium Navigation Banner -->
+    <nav class="border-b border-slate-800/80 bg-slate-900/40 backdrop-blur-md px-8 py-4 flex items-center justify-between sticky top-0 z-50">
+        <div class="flex items-center gap-3">
+            <div class="h-9 w-9 rounded-xl bg-gradient-to-tr from-emerald-500 to-teal-400 flex items-center justify-between p-2 shadow-lg shadow-emerald-500/20">
+                <div class="w-full h-full bg-slate-950 rounded-lg flex items-center justify-center font-bold text-emerald-400 text-sm">Q</div>
+            </div>
+            <div>
+                <span class="font-bold text-lg tracking-tight bg-gradient-to-r from-white via-slate-200 to-slate-400 bg-clip-text text-transparent">QUANTUM CAPITAL</span>
+                <span class="text-[10px] text-emerald-400 font-mono tracking-widest block -mt-1">MULTI-AGENT PIPELINE v2.4</span>
+            </div>
+        </div>
+        <div class="flex items-center gap-4 text-sm text-slate-400">
+            <div class="flex items-center gap-2 bg-slate-900 border border-slate-800 px-3 py-1.5 rounded-lg">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span class="font-mono text-xs text-slate-300" id="session-badge">Session: Idle</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Workspace Frame -->
+    <main class="flex-1 max-w-[1600px] w-full mx-auto p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        
+        <!-- Left Interactive Messaging Deck -->
+        <section class="lg:col-span-7 flex flex-col bg-slate-900/30 border border-slate-800/60 rounded-2xl overflow-hidden shadow-2xl shadow-black/40">
+            <!-- Terminal Title Header -->
+            <div class="px-6 py-4 border-b border-slate-800/60 bg-slate-900/60 flex items-center justify-between">
+                <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 flex items-center gap-2">
+                    <span class="w-1.5 h-1.5 rounded-full bg-indigo-400"></span> Interlocution Stream
+                </span>
+                <button onclick="createNewThread()" class="text-xs text-indigo-400 hover:text-indigo-300 flex items-center gap-1 transition-all">
+                    ↺ Reset Memory Thread
+                </button>
+            </div>
+
+            <!-- Messages Log Component -->
+            <div id="chat-scroller" class="flex-1 p-6 overflow-y-auto space-y-4 custom-scrollbar max-h-[580px] min-h-[480px]">
+                <div class="flex gap-4 max-w-[85%]">
+                    <div class="w-8 h-8 rounded-lg bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 flex items-center justify-center font-mono text-xs flex-shrink-0">AI</div>
+                    <div class="bg-slate-900/80 border border-slate-800/80 rounded-2xl px-4 py-3 text-sm text-slate-300 leading-relaxed shadow-sm">
+                        Welcome to Quantum Capital's active pipeline interface. Enter a corporate symbol or company name to run an analysis, or ask followup questions to the persistent context memory.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Processing Pipeline Overlay Indicator -->
+            <div id="pipeline-status" class="hidden px-6 py-2 bg-slate-900/90 border-t border-slate-800 flex items-center gap-4 text-xs font-mono text-slate-400">
+                <span class="inline-flex h-2 w-2 rounded-full bg-indigo-400 animate-ping"></span>
+                <span id="pipeline-text">Processing data variables...</span>
+            </div>
+
+            <!-- Operational User Input Core -->
+            <div class="p-4 border-t border-slate-800/60 bg-slate-900/40">
+                <form id="chat-form" onsubmit="submitQuery(event)" class="flex gap-3">
+                    <input type="text" id="user-input" required placeholder="Type company name (e.g., Apple) or deep-dive questions..." 
+                           class="flex-1 bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition-colors">
+                    <button type="submit" id="submit-btn" class="bg-indigo-600 hover:bg-indigo-500 text-white font-medium text-sm px-5 py-3 rounded-xl transition-all shadow-lg shadow-indigo-600/10 active:scale-[0.98]">
+                        Execute
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Right Structured Analytics Verdict Dashboard Overlay -->
+        <section class="lg:col-span-5 flex flex-col gap-6">
+            
+            <!-- Real-time Metrics Card Structure -->
+            <div class="bg-gradient-to-br from-slate-900/60 to-slate-900/20 border border-slate-800/60 rounded-2xl p-6 shadow-xl">
+                <h3 class="text-xs font-semibold text-slate-400 uppercase tracking-widest mb-4">Pipeline Execution State</h3>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="bg-slate-950/40 border border-slate-800/60 rounded-xl p-4">
+                        <span class="text-[10px] font-mono text-slate-500 block mb-1 uppercase">Node 1: Extract</span>
+                        <div class="flex items-center gap-2">
+                            <div class="w-2 h-2 rounded-full bg-slate-700" id="dot-node1"></div>
+                            <span class="text-xs font-medium text-slate-300" id="lbl-node1">Idle</span>
+                        </div>
+                    </div>
+                    <div class="bg-slate-950/40 border border-slate-800/60 rounded-xl p-4">
+                        <span class="text-[10px] font-mono text-slate-500 block mb-1 uppercase">Node 2: Evaluate</span>
+                        <div class="flex items-center gap-2">
+                            <div class="w-2 h-2 rounded-full bg-slate-700" id="dot-node2"></div>
+                            <span class="text-xs font-medium text-slate-300" id="lbl-node2">Idle</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Formatted Strict JSON Result Display Box -->
+            <div class="flex-1 bg-slate-900/40 border border-slate-800/60 rounded-2xl p-6 shadow-xl flex flex-col">
+                <div class="flex items-center justify-between border-b border-slate-800/60 pb-3 mb-4">
+                    <h3 class="text-xs font-semibold text-slate-400 uppercase tracking-widest">Structured Verdict Target</h3>
+                    <div class="text-[10px] font-mono bg-slate-950 border border-slate-800 px-2 py-0.5 rounded text-indigo-400">JSON_MODE</div>
+                </div>
+                
+                <div class="flex-1 flex flex-col justify-between">
+                    <!-- Live Dynamic Sentiment Allocation Badge -->
+                    <div class="mb-4">
+                        <span class="text-[10px] font-mono text-slate-500 block mb-1 uppercase">Computed Action Signal</span>
+                        <div id="verdict-badge" class="inline-flex px-3 py-1 rounded-lg text-xs font-mono font-bold tracking-wider uppercase bg-slate-950 border border-slate-800 text-slate-400">
+                            PENDING RUN
+                        </div>
+                    </div>
+
+                    <!-- Clean Dynamic Real-Time Text Output Area -->
+                    <div class="flex-1 bg-slate-950/60 border border-slate-800/80 rounded-xl p-4 font-mono text-xs text-emerald-400/90 overflow-y-auto custom-scrollbar leading-relaxed" id="live-json-frame">
+                        {
+                           "status": "Waiting for pipeline execution context to initialize..."
+                        }
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Runtime Interactive JavaScript Driver Setup -->
+    <script>
+        let currentThreadId = "";
+        
+        function createNewThread() {
+            currentThreadId = "thread_" + Math.random().toString(36).substring(2, 11);
+            document.getElementById('session-badge').innerText = `ID: ${currentThreadId}`;
+            document.getElementById('chat-scroller').innerHTML = `
+                <div class="flex gap-4 max-w-[85%]">
+                    <div class="w-8 h-8 rounded-lg bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 flex items-center justify-center font-mono text-xs flex-shrink-0">AI</div>
+                    <div class="bg-slate-900/80 border border-slate-800/80 rounded-2xl px-4 py-3 text-sm text-slate-300 shadow-sm">
+                        Memory checkpoint reset completed. New persistent execution channel opened. Enter a token parameter to analyze.
+                    </div>
+                </div>`;
+            resetIndicators();
+        }
+
+        function resetIndicators() {
+            document.getElementById('dot-node1').className = "w-2 h-2 rounded-full bg-slate-700";
+            document.getElementById('dot-node2').className = "w-2 h-2 rounded-full bg-slate-700";
+            document.getElementById('lbl-node1').innerText = "Idle";
+            document.getElementById('lbl-node2').innerText = "Idle";
+            document.getElementById('verdict-badge').className = "inline-flex px-3 py-1 rounded-lg text-xs font-mono font-bold tracking-wider uppercase bg-slate-950 border border-slate-800 text-slate-400";
+            document.getElementById('verdict-badge').innerText = "PENDING RUN";
+            document.getElementById('live-json-frame').innerText = "{\n   \"status\": \"Waiting for execution data...\"\n}";
+        }
+
+        async function submitQuery(e) {
+            e.preventDefault();
+            const inputField = document.getElementById('user-input');
+            const userMsg = inputField.value.trim();
+            if(!userMsg) return;
+
+            inputField.value = "";
+            resetIndicators();
+
+            // Append User prompt layout Bubble
+            const scroller = document.getElementById('chat-scroller');
+            scroller.innerHTML += `
+                <div class="flex gap-4 max-w-[85%] ml-auto justify-end">
+                    <div class="bg-indigo-600 border border-indigo-500/40 rounded-2xl px-4 py-3 text-sm text-white shadow-md">
+                        ${userMsg}
+                    </div>
+                </div>`;
+            scroller.scrollTop = scroller.scrollHeight;
+
+            // Open Pipeline UI indicators
+            document.getElementById('pipeline-status').classList.remove('hidden');
+            document.getElementById('pipeline-text').innerText = "Running extraction logic layer...";
+            document.getElementById('dot-node1').className = "w-2 h-2 rounded-full bg-amber-400 animate-pulse";
+            document.getElementById('lbl-node1').innerText = "Running...";
+
+            let runningTokenText = "";
+
+            try {
+                const response = await fetch('/api/gateway', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ message: userMsg, thread_id: currentThreadId })
+                });
+
+                const reader = response.body.getReader();
+                const decoder = new TextDecoder();
+
+                while (true) {
+                    const { value, done } = await reader.read();
+                    if (done) break;
+
+                    const chunkText = decoder.decode(value);
+                    const lines = chunkText.split('\n');
+
+                    for (const line of lines) {
+                        if (line.startsWith('data: ')) {
+                            const rawData = line.replace('data: ', '').trim();
+                            if(!rawData) continue;
+                            
+                            const parsed = JSON.parse(rawData);
+
+                            // Check node pipeline structural boundaries
+                            if (parsed.type === 'status') {
+                                if (parsed.node === 'fetch_and_analyze') {
+                                    document.getElementById('dot-node1').className = "w-2 h-2 rounded-full bg-emerald-400";
+                                    document.getElementById('lbl-node1').innerText = "Completed";
+                                    document.getElementById('dot-node2').className = "w-2 h-2 rounded-full bg-amber-400 animate-pulse";
+                                    document.getElementById('lbl-node2').innerText = "Evaluating...";
+                                    document.getElementById('pipeline-text').innerText = "Compiling gatekeeper logic schema...";
+                                } else if (parsed.node === 'evaluate_decision') {
+                                    document.getElementById('dot-node2').className = "w-2 h-2 rounded-full bg-emerald-400";
+                                    document.getElementById('lbl-node2').innerText = "Completed";
+                                }
+                            } 
+                            // Append live tokens as they land from stream pipe
+                            else if (parsed.type === 'token') {
+                                runningTokenText += parsed.content;
+                                document.getElementById('live-json-frame').innerText = runningTokenText;
+                                
+                                // Dynamic Sentiment Indicator tracking logic
+                                if(runningTokenText.toUpperCase().includes('"BUY"')) {
+                                    document.getElementById('verdict-badge').className = "inline-flex px-3 py-1 rounded-lg text-xs font-mono font-bold tracking-wider uppercase bg-emerald-500/10 border border-emerald-500/30 text-emerald-400";
+                                    document.getElementById('verdict-badge').innerText = "INVEST SIGNAL";
+                                } else if(runningTokenText.toUpperCase().includes('"SELL"')) {
+                                    document.getElementById('verdict-badge').className = "inline-flex px-3 py-1 rounded-lg text-xs font-mono font-bold tracking-wider uppercase bg-rose-500/10 border border-rose-500/30 text-rose-400";
+                                    document.getElementById('verdict-badge').innerText = "PASS SIGNAL";
+                                } else if(runningTokenText.toUpperCase().includes('"HOLD"')) {
+                                    document.getElementById('verdict-badge').className = "inline-flex px-3 py-1 rounded-lg text-xs font-mono font-bold tracking-wider uppercase bg-amber-500/10 border border-amber-500/30 text-amber-400";
+                                    document.getElementById('verdict-badge').innerText = "HOLD SIGNAL";
+                                }
+                            }
+                        }
+                    }
+                }
+
+                // Append Final AI Summary bubble back to stream
+                let finalRationale = "Analysis evaluated.";
+                try {
+                    const cleanObj = JSON.parse(runningTokenText);
+                    finalRationale = cleanObj.rationale || finalRationale;
+                } catch(e){}
+
+                scroller.innerHTML += `
+                    <div class="flex gap-4 max-w-[85%]">
+                        <div class="w-8 h-8 rounded-lg bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 flex items-center justify-center font-mono text-xs flex-shrink-0">AI</div>
+                        <div class="bg-slate-900/80 border border-slate-800/80 rounded-2xl px-4 py-3 text-sm text-slate-300 shadow-sm">
+                            ${finalRationale}
+                        </div>
+                    </div>`;
+                scroller.scrollTop = scroller.scrollHeight;
+
+            } catch (err) {
+                console.error(err);
+            } finally {
+                document.getElementById('pipeline-status').classList.add('hidden');
+            }
+        }
+
+        // Initialize active tracking state instantly on window load
+        window.onload = createNewThread;
+    </script>
+</body>
+</html>
